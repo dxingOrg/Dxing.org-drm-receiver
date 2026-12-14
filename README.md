@@ -110,6 +110,9 @@ See [docs/BUILDING.md](docs/BUILDING.md). In short: Docker Desktop (with WSL on
 Windows), the `Dockerfile` in `windows-build/`, then `qmake` and `make` in the
 container, and `collect-dlls.sh` / `make-portable.sh` to make the package.
 
+## VIDEO clips, How to install and how to make dll: 
+https://www.youtube.com/playlist?list=PLLUqDs_ogJeQ
+
 ## Known limitations
 
 - Receivers available to the maintainer: AirSpy HF+ Discovery, AirSpy R2 (+SpyVerter),

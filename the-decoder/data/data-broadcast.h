@@ -93,6 +93,14 @@ struct DbResource {
 	int64_t		timeUnix	= 0;	// (a guess: they fit a UTC time)
 	std::string	text;			// plain text of text / HTML
 	std::string	suggestedFileName () const;
+//	A picture may follow a short header (seen on air: emergency service,
+//	12 bytes, then a PNG). "file" is as received, picture () is the part
+//	to show and save.
+	size_t		imageOffset	= 0;
+	std::vector<uint8_t> picture () const {
+	   return std::vector<uint8_t> (file. begin () +
+	            (imageOffset <= file. size () ? imageOffset : 0), file. end ());
+	}
 };
 
 struct DbInfo {

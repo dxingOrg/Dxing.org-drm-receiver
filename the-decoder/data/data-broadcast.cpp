@@ -482,14 +482,40 @@ const std::vector<uint8_t> &f	= r. file;
 	r. text. clear ();
 	r. subHeaderHex. clear ();
 	r. hasTime	= false;
-	if (f. size () >= 3 && f [0] == 0xFF && f [1] == 0xD8 && f [2] == 0xFF)
-	   r. kind	= DbResource::Jpeg;
-	else
-	if (f. size () >= 8 && f [0] == 0x89 && f [1] == 'P' && f [2] == 'N' && f [3] == 'G')
-	   r. kind	= DbResource::Png;
-	else
-	if (f. size () >= 6 && memcmp (f. data (), "GIF8", 4) == 0)
-	   r. kind	= DbResource::Gif;
+	r. imageOffset	= 0;
+//	a picture at the start of the file, or after a short header
+	for (size_t o = 0; o <= 64 && o + 8 <= f. size (); o ++) {
+const uint8_t *p = f. data () + o;
+	   if (memcmp (p, "\x89PNG\r\n\x1a\n", 8) == 0)
+	      r. kind	= DbResource::Png;
+	   else
+	   if (o == 0 && p [0] == 0xFF && p [1] == 0xD8 && p [2] == 0xFF)
+	      r. kind	= DbResource::Jpeg;
+	   else
+	   if (p [0] == 0xFF && p [1] == 0xD8 && p [2] == 0xFF &&
+	       (p [3] == 0xE0 || p [3] == 0xE1 || p [3] == 0xDB))
+	      r. kind	= DbResource::Jpeg;
+	   else
+	   if (memcmp (p, "GIF87a", 6) == 0 || memcmp (p, "GIF89a", 6) == 0)
+	      r. kind	= DbResource::Gif;
+	   else
+	      continue;
+	   r. imageOffset = o;
+	   break;
+	}
+	if (r. kind != DbResource::Unknown) {
+	   if (r. imageOffset > 0)
+	      r. subHeaderHex	= beHex (f. data (), r. imageOffset);
+//	byte 0 = 0, then 4 bytes that fit a UTC time (seen on two signals)
+	   if (r. imageOffset >= 5 && f [0] == 0) {
+	      uint32_t t = ((uint32_t)f [1] << 24) | (f [2] << 16) |
+	                                             (f [3] << 8) | f [4];
+	      if (t > 946684800u && t < 4102444800u) {
+	         r. hasTime	= true;
+	         r. timeUnix	= t;
+	      }
+	   }
+	}
 	else
 	if (r. serviceType == 1 && f. size () > 15 && f [15] == '<') {
 //	emergency broadcast: 15 bytes whose meaning is defined elsewhere, then HTML

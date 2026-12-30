@@ -4,6 +4,12 @@ All notable changes of this fork compared with the original
 [drm-receiver](https://github.com/JvanKatwijk/drm-receiver). Version numbers are those
 of the Windows packages. (Versions up to 2.7 are summarised in one entry.)
 
+## [3.5]
+### Fixed
+- A picture that follows a short header in a data broadcast file (seen on air: PNG after
+  12 bytes) is now recognised, shown in the Slideshow and saved without the header.
+
+
 ## [3.4]
 ### Added
 - Sound card input (IQ through a sound card or a virtual audio cable, 96 kHz) is

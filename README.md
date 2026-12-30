@@ -125,8 +125,8 @@ https://www.youtube.com/playlist?list=PLLUqDs_ogJeQ
 - Alternative frequencies, announcements and the alarm bits are read as the standard
   describes but only tested with synthetic data; the meaning of the announcement
   bits is partly an assumption (shown with the raw value).
-- A **picture received through the Chinese data broadcast** has not been seen on a real
-  signal yet; the one file received so far was of unknown type.
+- A PNG picture sent through the Chinese data broadcast has been received on 9490 kHz
+  (MD5 check passed); other file types of this format are untested.
 - With a weak signal the receiver loses synchronisation often (this is the behaviour of
   the original decoder; no change was made to it).
 - The program is not digitally signed: Windows SmartScreen asks once ("More info",

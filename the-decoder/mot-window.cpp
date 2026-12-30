@@ -355,9 +355,14 @@ QString	cap;
 DbResource r;
 	   if (!db -> getResource (sl. di. seq, r))
 	      return;
-	   data	= QByteArray ((const char *)r. file. data (), (int)r. file. size ());
+	   const std::vector<uint8_t> pic = r. picture ();
+	   data	= QByteArray ((const char *)pic. data (), (int)pic. size ());
 	   cap	= QString::fromStdString (r. suggestedFileName ()) + "   " +
-	          sizeText (r. file. size ());
+	          sizeText (pic. size ());
+	   if (r. hasTime)
+	      cap += "\n" + tr ("Time in the file header (assumed UTC): %1").
+	             arg (QDateTime::fromSecsSinceEpoch ((qint64)r. timeUnix).
+	                  toUTC (). toString ("yyyy-MM-dd HH:mm"));
 	   if (r. hasDescription) {
 	      if (!r. desc. title. empty ())
 	         cap += "\n" + QString::fromUtf8 (r. desc. title. c_str ());
@@ -499,7 +504,8 @@ const SlideRef &sl	= slides [(size_t)slideIndex];
 DbResource r;
 	if (db -> getResource (sl. di. seq, r))
 	   saveData (QString::fromStdString (r. suggestedFileName ()),
-	             QByteArray ((const char *)r. file. data (), (int)r. file. size ()));
+	             QByteArray ((const char *)r. picture (). data (),
+	                         (int)r. picture (). size ()));
 }
 
 void	MotWindow::fileSelectionChanged () {
@@ -647,8 +653,8 @@ QString	l;
 	         DbResource r;
 	         if (db -> getResource (i. seq, r))
 	            saveData (QString::fromStdString (r. suggestedFileName ()),
-	                      QByteArray ((const char *)r. file. data (),
-	                                  (int)r. file. size ()));
+	                      QByteArray ((const char *)r. picture (). data (),
+	                                  (int)r. picture (). size ()));
 	      }
 uint32_t selected	= 0;
 	if (dbList -> currentItem () != nullptr)
@@ -727,7 +733,8 @@ QListWidgetItem *it	= dbList -> currentItem ();
 DbResource r;
 	if (db -> getResource (it -> data (Qt::UserRole). toUInt (), r))
 	   saveData (QString::fromStdString (r. suggestedFileName ()),
-	             QByteArray ((const char *)r. file. data (), (int)r. file. size ()));
+	             QByteArray ((const char *)r. picture (). data (),
+	                         (int)r. picture (). size ()));
 }
 
 void	MotWindow::saveDbText () {

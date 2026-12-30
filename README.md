@@ -16,6 +16,9 @@ decode. The DRM decoder itself is the one of the original.
 BBC World Service <br>
 ![overview](docs/screenshot.png)
 
+9490 kHz:
+![overview](docs/9490.png)
+
 CNR <br>
 ![overview](docs/17500Audio.png)
 
